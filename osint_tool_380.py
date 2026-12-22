@@ -15,7 +15,7 @@ def collect_leads(industry="restaurant", location="New York", max_results=50):
     # Google search
     resp = requests.get(
         f"https://www.google.com/search?q={industry}+in+{location}&num={max_results}",
-        headers=headers, timeout=30
+        headers=headers, timeout=15
     )
     if resp.status_code == 200:
         phones = re.findall(r'\+?1?[\s.-]?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}', resp.text)
